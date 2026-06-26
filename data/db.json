@@ -1,0 +1,54 @@
+{
+  "admins": [
+    {
+      "id": "admin_principal",
+      "username": "gymuss",
+      "passwordHash": "$2a$10$PYLbCUrKZLNLXicdUDos4OLcNgex6xrRb6en7v55EARMgOqG3shE2",
+      "createdAt": "2026-06-26T03:51:59.246Z"
+    }
+  ],
+  "categories": [
+    {
+      "id": "pecho",
+      "nombre": "Pecho",
+      "icono": "💪"
+    },
+    {
+      "id": "espalda",
+      "nombre": "Espalda",
+      "icono": "🏋️"
+    },
+    {
+      "id": "piernas",
+      "nombre": "Piernas",
+      "icono": "🦵"
+    },
+    {
+      "id": "hombros",
+      "nombre": "Hombros",
+      "icono": "🤸"
+    },
+    {
+      "id": "brazos",
+      "nombre": "Brazos",
+      "icono": "💪"
+    },
+    {
+      "id": "abdomen",
+      "nombre": "Abdomen",
+      "icono": "🔥"
+    },
+    {
+      "id": "gluteos",
+      "nombre": "Glúteos",
+      "icono": "⚡"
+    },
+    {
+      "id": "cardio",
+      "nombre": "Cardio",
+      "icono": "🏃"
+    }
+  ],
+  "exercises": [],
+  "routines": []
+}
