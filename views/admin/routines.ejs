@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <%- include('../partials/head', { titulo: 'Rutinas' }) %>
+</head>
+<body class="admin-page">
+  <%- include('../partials/admin-nav') %>
+
+  <main class="admin-main">
+    <div class="admin-section__header">
+      <div>
+        <h1 class="admin-page-title">Rutinas</h1>
+        <p class="hero__subtitle hero__subtitle--left">Arma planes combinando ejercicios ya cargados. El cliente solo los ve; no puede editarlos.</p>
+      </div>
+      <a href="/admin/rutinas/nueva" class="btn btn--accent btn--sm">+ Nueva rutina</a>
+    </div>
+
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Rutina</th>
+            <th>Objetivo</th>
+            <th>Nivel</th>
+            <th>Ejercicios</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% routines.forEach(function(routine) { %>
+            <tr>
+              <td><%= routine.nombre %></td>
+              <td><%= routine.objetivo || '—' %></td>
+              <td><%= routine.nivel || '—' %></td>
+              <td><%= (routine.exerciseIds || []).length %></td>
+              <td class="admin-table__actions">
+                <a href="/rutinas/<%= routine.id %>" target="_blank" class="btn btn--ghost btn--sm">Ver</a>
+                <a href="/admin/rutinas/<%= routine.id %>/editar" class="btn btn--ghost btn--sm">Editar</a>
+                <form method="POST" action="/admin/rutinas/<%= routine.id %>/eliminar">
+                  <button type="submit" class="btn btn--danger btn--sm" onclick="return confirm('¿Eliminar la rutina <%= routine.nombre %>?')">Eliminar</button>
+                </form>
+              </td>
+            </tr>
+          <% }) %>
+          <% if (routines.length === 0) { %>
+            <tr><td colspan="5" class="empty-state">Todavía no hay rutinas. Crea la primera desde el botón superior.</td></tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</body>
+</html>

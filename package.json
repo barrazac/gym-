@@ -1,0 +1,20 @@
+{
+  "name": "gym-exercise-library",
+  "version": "1.0.0",
+  "description": "Biblioteca de ejercicios por grupo muscular para gimnasio, con panel admin y vista publica via QR",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "seed-admin": "node scripts/seed-admin.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.5",
+    "ejs": "^3.1.10",
+    "express": "^4.19.2",
+    "express-session": "^1.18.0",
+    "multer": "^2.0.1",
+    "qrcode": "^1.5.3"
+  }
+}

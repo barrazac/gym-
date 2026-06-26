@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <%- include('../partials/head', { titulo: 'Inicio' }) %>
+</head>
+<body class="public-page">
+  <div class="bg-grid"></div>
+
+  <header class="hero">
+    <div class="hero__eyebrow">BIBLIOTECA DE EJERCICIOS</div>
+    <h1 class="hero__title"><%= gymName %></h1>
+    <p class="hero__subtitle">Abre esta web desde el celular, entra a rutinas o elige un grupo muscular para revisar técnicas, fotos, PDFs y videos.</p>
+    <div class="hero__actions">
+      <a href="/rutinas" class="btn btn--accent">Ver rutinas</a>
+      <a href="#categorias" class="btn btn--ghost">Ver categorías</a>
+    </div>
+  </header>
+
+  <main class="home-sections">
+    <section class="quick-links">
+      <a href="/rutinas" class="section-link-card">
+        <span class="section-link-card__eyebrow">MÓDULO NUEVO</span>
+        <span class="section-link-card__title">Rutinas</span>
+        <span class="section-link-card__text"><%= routineCount %> rutina<%= routineCount === 1 ? '' : 's' %> listas para consultar desde el QR.</span>
+      </a>
+    </section>
+
+    <section id="categorias">
+      <h2 class="home-section-title">Categorías</h2>
+      <div class="category-grid">
+    <% categories.forEach(function(cat, i) { %>
+      <a href="/categoria/<%= cat.id %>" class="cat-card">
+        <span class="cat-card__index">N° <%= String(i + 1).padStart(2, '0') %></span>
+        <span class="cat-card__icon"><%= cat.icono %></span>
+        <span class="cat-card__name"><%= cat.nombre %></span>
+        <span class="cat-card__count"><%= counts[cat.id] || 0 %> ejercicio<%= (counts[cat.id] || 0) === 1 ? '' : 's' %></span>
+        <span class="cat-card__corner"></span>
+      </a>
+    <% }) %>
+      </div>
+    </section>
+  </main>
+
+  <% if (categories.length === 0) { %>
+    <p class="empty-state">Todavía no hay categorías cargadas.</p>
+  <% } %>
+
+  <footer class="public-footer">Escanea el código QR del gimnasio para volver siempre a esta vista.</footer>
+  <%- include('../partials/chatbot') %>
+</body>
+</html>

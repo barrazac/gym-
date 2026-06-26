@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <%- include('../partials/head', { titulo: 'Administradores' }) %>
+</head>
+<body class="admin-page">
+  <%- include('../partials/admin-nav') %>
+
+  <main class="admin-main admin-main--narrow">
+    <h1 class="admin-page-title">Administradores</h1>
+    <p class="hero__subtitle hero__subtitle--left">Estas son las personas que pueden entrar al panel y subir contenido.</p>
+
+    <% if (error) { %><p class="form-error"><%= error %></p><% } %>
+
+    <div class="admin-list">
+      <% admins.forEach(function(a) { %>
+        <div class="admin-list__row">
+          <span><%= a.username %> <%= a.id === currentAdminId ? '(tú)' : '' %></span>
+          <% if (admins.length > 1) { %>
+            <form method="POST" action="/admin/administradores/<%= a.id %>/eliminar">
+              <button type="submit" class="btn btn--danger btn--sm" onclick="return confirm('¿Eliminar al administrador <%= a.username %>?')">Eliminar</button>
+            </form>
+          <% } %>
+        </div>
+      <% }) %>
+    </div>
+
+    <h2 class="admin-subtitle">Agregar nuevo administrador</h2>
+    <form method="POST" action="/admin/administradores" class="form form--card">
+      <label class="field">
+        <span>Usuario</span>
+        <input type="text" name="username" required />
+      </label>
+      <label class="field">
+        <span>Contraseña</span>
+        <input type="password" name="password" required minlength="4" />
+      </label>
+      <button type="submit" class="btn btn--accent btn--full">Crear administrador</button>
+    </form>
+  </main>
+</body>
+</html>

@@ -1,0 +1,17 @@
+<nav class="admin-nav">
+  <a href="/admin" class="admin-nav__brand">
+    <span class="admin-nav__dot"></span> <%= gymName %> <span class="admin-nav__tag">/admin</span>
+  </a>
+  <div class="admin-nav__links">
+    <a href="/admin">Panel</a>
+    <a href="/admin/ejercicios/nuevo">+ Ejercicio</a>
+    <a href="/admin/rutinas">Rutinas</a>
+    <a href="/admin/administradores">Administradores</a>
+    <a href="/admin/qr">Código QR</a>
+    <a href="/" target="_blank">Ver sitio público ↗</a>
+    <form action="/admin/logout" method="POST" class="admin-nav__logout-form">
+      <span class="admin-nav__user"><%= username %></span>
+      <button type="submit" class="btn btn--ghost btn--sm">Cerrar sesión</button>
+    </form>
+  </div>
+</nav>

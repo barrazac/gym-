@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <%- include('../partials/head', { titulo: 'Rutinas' }) %>
+</head>
+<body class="public-page">
+  <div class="bg-grid"></div>
+
+  <header class="hero hero--compact">
+    <a href="/" class="back-link">← Volver al inicio</a>
+    <div class="hero__eyebrow">PLANES DE ENTRENAMIENTO</div>
+    <h1 class="hero__title">Rutinas</h1>
+    <p class="hero__subtitle hero__subtitle--left">Consulta rutinas armadas por el gimnasio para seguirlas desde el celular, sin permisos de edición.</p>
+  </header>
+
+  <main class="routine-list">
+    <% routines.forEach(function(routine) { %>
+      <a href="/rutinas/<%= routine.id %>" class="routine-card">
+        <div class="routine-card__top">
+          <span class="routine-card__title"><%= routine.nombre %></span>
+          <span class="routine-card__count"><%= routine.exerciseCount %> ejercicios</span>
+        </div>
+        <div class="routine-meta">
+          <% if (routine.objetivo) { %><span class="pill">🎯 <%= routine.objetivo %></span><% } %>
+          <% if (routine.nivel) { %><span class="pill">📈 <%= routine.nivel %></span><% } %>
+          <% if (routine.duracion) { %><span class="pill">⏱️ <%= routine.duracion %></span><% } %>
+        </div>
+        <% if (routine.descripcion) { %>
+          <p class="routine-card__text"><%= routine.descripcion %></p>
+        <% } %>
+      </a>
+    <% }) %>
+
+    <% if (routines.length === 0) { %>
+      <p class="empty-state">Todavía no hay rutinas cargadas.</p>
+    <% } %>
+  </main>
+  <%- include('../partials/chatbot') %>
+</body>
+</html>

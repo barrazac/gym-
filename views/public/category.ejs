@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <%- include('../partials/head', { titulo: categoria.nombre }) %>
+</head>
+<body class="public-page">
+  <div class="bg-grid"></div>
+
+  <header class="hero hero--compact">
+    <a href="/" class="back-link">← Volver a categorías</a>
+    <div class="hero__eyebrow"><%= categoria.icono %> GRUPO MUSCULAR</div>
+    <h1 class="hero__title"><%= categoria.nombre %></h1>
+  </header>
+
+  <main class="exercise-list">
+    <% if (ejercicios.length === 0) { %>
+      <p class="empty-state">Todavía no hay ejercicios cargados para <%= categoria.nombre %>.</p>
+    <% } %>
+    <% ejercicios.forEach(function(ej) { %>
+      <a href="/ejercicio/<%= ej.id %>" class="ex-row">
+        <span class="ex-row__name"><%= ej.nombre %></span>
+        <span class="ex-row__meta">
+          <% if (ej.archivos && ej.archivos.some(a => a.tipo === 'imagen')) { %><span class="pill">📷 foto</span><% } %>
+          <% if (ej.archivos && ej.archivos.some(a => a.tipo === 'pdf')) { %><span class="pill">📄 pdf</span><% } %>
+          <% if ((ej.archivos && ej.archivos.some(a => a.tipo === 'video')) || ej.videoUrl) { %><span class="pill">🎬 video</span><% } %>
+        </span>
+        <span class="ex-row__arrow">→</span>
+      </a>
+    <% }) %>
+  </main>
+  <%- include('../partials/chatbot') %>
+</body>
+</html>

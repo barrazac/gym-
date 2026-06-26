@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <%- include('../partials/head', { titulo: routine ? 'Editar rutina' : 'Nueva rutina' }) %>
+</head>
+<body class="admin-page">
+  <%- include('../partials/admin-nav') %>
+
+  <main class="admin-main admin-main--narrow">
+    <a href="/admin/rutinas" class="back-link">← Volver a rutinas</a>
+    <h1 class="admin-page-title"><%= routine ? 'Editar rutina' : 'Nueva rutina' %></h1>
+
+    <% if (error) { %><p class="form-error"><%= error %></p><% } %>
+
+    <form
+      method="POST"
+      action="<%= routine ? '/admin/rutinas/' + routine.id + '/editar' : '/admin/rutinas' %>"
+      class="form form--card"
+    >
+      <label class="field">
+        <span>Nombre de la rutina</span>
+        <input type="text" name="nombre" required value="<%= routine ? routine.nombre : '' %>" placeholder="Ej: Rutina Push para principiantes" />
+      </label>
+
+      <label class="field">
+        <span>Objetivo</span>
+        <input type="text" name="objetivo" value="<%= routine ? routine.objetivo : '' %>" placeholder="Ej: Hipertrofia, fuerza, definición" />
+      </label>
+
+      <div class="split-fields">
+        <label class="field">
+          <span>Nivel</span>
+          <select name="nivel">
+            <option value="">Selecciona un nivel</option>
+            <% ['Principiante', 'Intermedio', 'Avanzado'].forEach(function(level) { %>
+              <option value="<%= level %>" <%= routine && routine.nivel === level ? 'selected' : '' %>><%= level %></option>
+            <% }) %>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Duración sugerida</span>
+          <input type="text" name="duracion" value="<%= routine ? routine.duracion : '' %>" placeholder="Ej: 45 min / 4 semanas" />
+        </label>
+      </div>
+
+      <label class="field">
+        <span>Descripción</span>
+        <textarea name="descripcion" rows="5" placeholder="Explica cómo usar esta rutina, frecuencia semanal, descansos, etc."><%= routine ? routine.descripcion : '' %></textarea>
+      </label>
+
+      <div class="field">
+        <span>Ejercicios incluidos</span>
+        <% if (exerciseGroups.length === 0) { %>
+          <p class="admin-note">Primero crea ejercicios y luego podrás agregarlos a una rutina.</p>
+        <% } else { %>
+          <div class="exercise-picker">
+            <% exerciseGroups.forEach(function(group) { %>
+              <section class="exercise-picker__group">
+                <h2><%= group.icono %> <%= group.nombre %></h2>
+                <div class="exercise-picker__list">
+                  <% group.exercises.forEach(function(exercise) { %>
+                    <label class="check-item">
+                      <input
+                        type="checkbox"
+                        name="exerciseIds"
+                        value="<%= exercise.id %>"
+                        <%= routine && routine.exerciseIds && routine.exerciseIds.includes(exercise.id) ? 'checked' : '' %>
+                      />
+                      <span><%= exercise.nombre %></span>
+                    </label>
+                  <% }) %>
+                </div>
+              </section>
+            <% }) %>
+          </div>
+        <% } %>
+      </div>
+
+      <button type="submit" class="btn btn--accent btn--full"><%= routine ? 'Guardar cambios' : 'Crear rutina' %></button>
+    </form>
+  </main>
+</body>
+</html>

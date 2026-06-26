@@ -1,0 +1,70 @@
+[
+  {
+    "palabras": ["hola", "buenas", "hey", "saludos"],
+    "respuesta": "¡Hola! 👋 ¿En qué más puedo ayudarte?"
+  },
+  {
+    "palabras": ["por donde empiezo", "nunca he hecho", "primer dia", "primera vez", "nunca entrené", "nunca entrenado"],
+    "respuesta": "🌱 ¡Bienvenido/a al mundo del entrenamiento!\n\nPara alguien que recién comienza, lo ideal es:\n• Empezar 2-3 días por semana con descanso entre sesiones\n• Enfocarse en aprender la técnica correcta antes que el peso\n• Hacer ejercicios básicos: sentadilla, plancha, remo, press\n• Calentar siempre 5-10 minutos antes\n\nHabla con un entrenador en recepción para que arme un plan personalizado para ti 💪"
+  },
+  {
+    "palabras": ["ejercicios para principiantes", "ejercicios basicos", "ejercicios buenos para comenzar"],
+    "respuesta": "🏋️ Para principiantes recomendamos comenzar con:\n\n• Sentadilla con peso corporal\n• Flexiones de brazo (o asistidas)\n• Plancha abdominal\n• Remo con banda elástica\n• Peso muerto rumano ligero\n\nPuedes ver la técnica de cada uno en la sección de ejercicios de la app. ¡Revisa la categoría que te interese!"
+  },
+  {
+    "palabras": ["cuantos dias", "cuántos días", "frecuencia", "veces por semana", "cuanto debo entrenar"],
+    "respuesta": "📅 La frecuencia ideal depende de tu nivel:\n\n• Principiante: 2-3 días/semana (con descanso entre sesiones)\n• Intermedio: 3-4 días/semana\n• Avanzado: 4-6 días/semana con splits musculares\n\nRecuerda que el descanso es tan importante como el entrenamiento. ¡El músculo crece cuando descansas!"
+  },
+  {
+    "palabras": ["comer", "nutricion", "nutrición", "dieta", "alimentacion", "alimentación", "antes de entrenar"],
+    "respuesta": "🥗 Consejos básicos de nutrición para entrenar:\n\n• Antes del entrenamiento: carbohidratos simples 30-60 min antes (plátano, tostada)\n• Durante: hidratación con agua (500ml/hora mínimo)\n• Después: proteína + carbohidratos en los primeros 30 min (yogur, huevo, pollo)\n\nPara un plan nutricional personalizado, consulta con nuestro equipo en recepción."
+  },
+  {
+    "palabras": ["masa muscular", "ganar musculo", "ganar músculo", "hipertrofia", "volumen"],
+    "respuesta": "💪 Para ganar masa muscular necesitas:\n\n• Entrenar con progresión de cargas (cada semana un poco más)\n• 3-5 series de 6-12 repeticiones por ejercicio\n• Superávit calórico moderado (comer un poco más de lo que gastas)\n• 1.6-2g de proteína por kg de peso corporal\n• Dormir 7-9 horas (¡aquí crece el músculo!)\n\nRevisa nuestras rutinas de hipertrofia en la app 🔥"
+  },
+  {
+    "palabras": ["rutinas avanzadas", "rutina avanzada", "avanzado", "nivel avanzado"],
+    "respuesta": "🔥 Para usuarios avanzados tenemos rutinas de:\n\n• Split de 4-5 días (pecho/espalda/piernas/hombros/brazos)\n• Full body con alta intensidad\n• Push-Pull-Legs (PPL)\n• Rutinas de fuerza con periodización\n\nEntra a la sección Rutinas de la app para verlas todas. Si quieres algo más específico, consulta con un entrenador."
+  },
+  {
+    "palabras": ["medir progreso", "seguimiento", "progresar", "progreso", "como sé que mejoro"],
+    "respuesta": "📊 Formas de medir tu progreso:\n\n• Lleva un diario de entrenamiento (peso, series, repeticiones)\n• Fotos de progreso cada 4 semanas\n• Mide tu fuerza: ¿cuánto más levantas vs hace 1 mes?\n• Perímetros corporales con cinta métrica\n• Cómo te queda la ropa\n\nNuestros entrenadores también pueden hacerte una evaluación periódica. ¡Pregunta en recepción!"
+  },
+  {
+    "palabras": ["horario", "hora", "abren", "cierran", "abierto", "cerrado"],
+    "respuesta": "🕐 Nuestros horarios son:\n• Lunes a Viernes: 6:00 am – 10:00 pm\n• Sábados: 8:00 am – 2:00 pm\n• Domingos: Cerrado"
+  },
+  {
+    "palabras": ["precio", "costo", "mensualidad", "valor", "cobran", "pago"],
+    "respuesta": "💰 Para consultar precios y planes actualizados, acércate a recepción o escríbenos directamente. ¡Tenemos opciones para todos!"
+  },
+  {
+    "palabras": ["rutina", "rutinas", "plan", "entrenamiento", "programa"],
+    "respuesta": "💪 Puedes ver todas las rutinas disponibles en la sección Rutinas de esta misma app. ¡Están armadas por nuestros entrenadores!"
+  },
+  {
+    "palabras": ["ejercicio", "ejercicios", "muscular", "técnica", "movimiento"],
+    "respuesta": "🏋️ Explora los ejercicios por categoría muscular (Pecho, Espalda, Piernas, etc.) desde la pantalla de inicio. Cada uno tiene descripción, fotos y videos."
+  },
+  {
+    "palabras": ["principiante", "nuevo", "empezar", "comenzar", "nunca"],
+    "respuesta": "🌱 ¡Bienvenido/a! Si es tu primera vez, te recomendamos hablar con un entrenador en recepción. También puedes revisar rutinas para principiantes en la app."
+  },
+  {
+    "palabras": ["inscripcion", "inscripción", "inscribir", "socio", "membresia", "membresía"],
+    "respuesta": "📋 Para inscribirte, visítanos en recepción con tu documento de identidad. ¡Estaremos felices de atenderte!"
+  },
+  {
+    "palabras": ["clases", "clase", "grupal", "grupales", "yoga", "spinning", "crossfit"],
+    "respuesta": "🤸 Pregunta en recepción por nuestra programación de clases grupales. Los horarios cambian cada mes."
+  },
+  {
+    "palabras": ["ubicacion", "ubicación", "donde", "dónde", "dirección", "direccion", "llegar"],
+    "respuesta": "📍 Para conocer nuestra ubicación exacta, consulta en recepción o busca el gimnasio en Google Maps."
+  },
+  {
+    "palabras": ["gracias", "ok", "listo", "perfecto", "genial", "excelente"],
+    "respuesta": "😊 ¡Con gusto! Si tienes más preguntas, aquí estoy. ¡Mucho éxito en tu entrenamiento!"
+  }
+]

@@ -1,0 +1,625 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat con Mirha · <%= gymName %></title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ff5c35 0%, #ff8c42 100%);
+            font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+        }
+
+        /* ── Container ── */
+        .chat-container {
+            width: 430px;
+            height: 680px;
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.28);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* ── Header ── */
+        .chat-header {
+            background: linear-gradient(135deg, #ff5c35, #ff8c42);
+            color: #fff;
+            padding: 14px 18px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+        .chat-header .back-btn {
+            color: rgba(255,255,255,0.9);
+            text-decoration: none;
+            font-size: 28px;
+            font-weight: 300;
+            line-height: 1;
+            flex-shrink: 0;
+        }
+        .chat-header .h-avatar {
+            width: 42px; height: 42px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+            border: 2px solid rgba(255,255,255,0.35);
+        }
+        .chat-header .h-info { flex: 1; }
+        .chat-header .h-name { font-weight: 700; font-size: 15px; }
+        .chat-header .h-status {
+            font-size: 11px; opacity: 0.85;
+            display: flex; align-items: center; gap: 4px; margin-top: 1px;
+        }
+        .status-dot {
+            width: 7px; height: 7px;
+            background: #6eff90;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        /* ── Messages area ── */
+        .chat-messages {
+            flex: 1;
+            padding: 18px 14px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            background: #f5f7fb;
+        }
+
+        .date-divider {
+            text-align: center;
+            font-size: 11px;
+            color: #adb5bd;
+            margin: 6px 0 10px;
+            position: relative;
+        }
+        .date-divider::before {
+            content: '';
+            position: absolute;
+            left: 0; right: 0; top: 50%;
+            height: 1px;
+            background: #e2e6ea;
+        }
+        .date-divider span {
+            background: #f5f7fb;
+            padding: 0 10px;
+            position: relative;
+        }
+
+        /* message rows */
+        .msg-row {
+            display: flex;
+            align-items: flex-end;
+            gap: 8px;
+            margin-bottom: 2px;
+        }
+        .msg-row.bot  { justify-content: flex-start; }
+        .msg-row.user { justify-content: flex-end; }
+
+        .msg-avatar {
+            width: 30px; height: 30px;
+            background: linear-gradient(135deg, #ff5c35, #ff8c42);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 15px;
+            flex-shrink: 0;
+            align-self: flex-end;
+        }
+
+        .bubble {
+            max-width: 74%;
+            padding: 10px 14px;
+            border-radius: 18px;
+            font-size: 14px;
+            line-height: 1.55;
+            word-wrap: break-word;
+        }
+        .bubble.bot {
+            background: #fff;
+            color: #2d3748;
+            border-bottom-left-radius: 4px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.09);
+        }
+        .bubble.user {
+            background: #ff5c35;
+            color: #fff;
+            border-bottom-right-radius: 4px;
+        }
+
+        /* typing indicator */
+        .typing-row {
+            display: flex; align-items: flex-end; gap: 8px; margin-bottom: 2px;
+        }
+        .typing-bubble {
+            background: #fff;
+            border-radius: 18px;
+            border-bottom-left-radius: 4px;
+            padding: 12px 16px;
+            display: flex; gap: 5px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.09);
+        }
+        .dot {
+            width: 7px; height: 7px;
+            background: #c0c8d4;
+            border-radius: 50%;
+            animation: bounce 1.3s ease-in-out infinite;
+        }
+        .dot:nth-child(2) { animation-delay: 0.18s; }
+        .dot:nth-child(3) { animation-delay: 0.36s; }
+        @keyframes bounce {
+            0%, 60%, 100% { transform: translateY(0); opacity: 0.45; }
+            30%            { transform: translateY(-5px); opacity: 1; }
+        }
+
+        /* ── Pill suggestion groups ── */
+        .pills-row {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            align-self: flex-start;
+            width: 100%;
+            padding-left: 38px;
+            margin-top: 6px;
+        }
+        .pills-section-label {
+            font-size: 11px;
+            color: #8a93a2;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .pills-section {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .pills-section-title {
+            font-size: 12px;
+            font-weight: 600;
+            color: #495057;
+        }
+        .pills-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+        .pill {
+            background: #fff;
+            border: 1.5px solid #ff5c35;
+            color: #ff5c35;
+            font-size: 12.5px;
+            font-weight: 500;
+            border-radius: 50px;
+            padding: 6px 14px;
+            cursor: pointer;
+            font-family: inherit;
+            transition: background 0.15s, color 0.15s, transform 0.1s, box-shadow 0.15s;
+            white-space: nowrap;
+            box-shadow: 0 1px 3px rgba(255,92,53,0.10);
+        }
+        .pill:hover {
+            background: #ff5c35;
+            color: #fff;
+            transform: translateY(-1px);
+            box-shadow: 0 3px 8px rgba(255,92,53,0.25);
+        }
+        .pill:active { transform: translateY(0); }
+
+        /* ── Category balloon buttons ── */
+        .cat-group {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            align-self: flex-start;
+            padding-left: 38px;
+            margin-top: 6px;
+            width: 100%;
+        }
+        .cat-group-label {
+            font-size: 11px;
+            color: #8a93a2;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .cat-balloons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .cat-balloon {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            background: #fff;
+            border: 1.5px solid #e9ecef;
+            border-left: 4px solid #ff5c35;
+            border-radius: 10px;
+            padding: 9px 14px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            color: #2d3748;
+            text-decoration: none;
+            transition: border-color 0.15s, box-shadow 0.15s, transform 0.1s, color 0.15s;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+        }
+        .cat-balloon:hover {
+            border-color: #ff5c35;
+            box-shadow: 0 4px 14px rgba(255,92,53,0.20);
+            transform: translateY(-1px);
+            color: #ff5c35;
+        }
+        .cat-icon { font-size: 17px; }
+        .cat-arr  { margin-left: 4px; color: #ff5c35; font-size: 11px; opacity: 0.75; }
+
+        /* ── Follow-up pills ── */
+        .followup-row {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            align-self: flex-start;
+            padding-left: 38px;
+            margin-top: 6px;
+        }
+        .followup-label {
+            font-size: 12px;
+            color: #8a93a2;
+        }
+        .followup-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .followup-pill {
+            background: #edf0f7;
+            border: none;
+            color: #495057;
+            font-size: 12px;
+            font-weight: 500;
+            border-radius: 50px;
+            padding: 5px 13px;
+            cursor: pointer;
+            font-family: inherit;
+            transition: background 0.15s, color 0.15s;
+        }
+        .followup-pill:hover { background: #dee2ea; color: #2d3748; }
+
+        /* ── Input footer ── */
+        .chat-footer {
+            padding: 12px 14px;
+            border-top: 1px solid #edf0f5;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            background: #fff;
+            flex-shrink: 0;
+        }
+        .chat-footer input {
+            flex: 1;
+            border: 1.5px solid #e2e6ea;
+            border-radius: 22px;
+            padding: 10px 16px;
+            font-size: 14px;
+            font-family: inherit;
+            outline: none;
+            color: #2d3748;
+            background: #f5f7fb;
+            transition: border-color 0.15s, background 0.15s;
+        }
+        .chat-footer input:focus  { border-color: #ff5c35; background: #fff; }
+        .chat-footer input:disabled { opacity: 0.5; cursor: not-allowed; }
+        .send-btn {
+            width: 40px; height: 40px;
+            background: #ff5c35;
+            border: none; border-radius: 50%;
+            color: #fff; font-size: 16px;
+            cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+            transition: background 0.15s, transform 0.1s;
+        }
+        .send-btn:hover    { background: #e84a24; transform: scale(1.05); }
+        .send-btn:disabled { background: #c8cfd8; cursor: not-allowed; transform: none; }
+
+        @media (max-width: 460px) {
+            body { align-items: stretch; background: #fff; }
+            .chat-container { width: 100%; height: 100vh; border-radius: 0; box-shadow: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="chat-container">
+
+        <div class="chat-header">
+            <a href="/" class="back-btn">‹</a>
+            <div class="h-avatar">🤖</div>
+            <div class="h-info">
+                <div class="h-name">Mirha</div>
+                <div class="h-status"><span class="status-dot"></span> En línea · Responde al instante</div>
+            </div>
+        </div>
+
+        <div class="chat-messages" id="chat-messages">
+            <div class="date-divider"><span>Hoy</span></div>
+        </div>
+
+        <div class="chat-footer">
+            <input type="text" id="user-input" placeholder="Espera a que Mirha te salude..." disabled />
+            <button class="send-btn" id="send-btn" disabled>➤</button>
+        </div>
+
+    </div>
+
+    <div id="_gn" data-v="<%= gymName %>" style="display:none"></div>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        var msgs    = document.getElementById('chat-messages');
+        var input   = document.getElementById('user-input');
+        var sendBtn = document.getElementById('send-btn');
+        var gymName = document.getElementById('_gn').getAttribute('data-v');
+
+        var CATEGORIES = [
+            { id: 'pecho',   nombre: 'Pecho',   icono: '💪', keywords: ['pecho', 'pectoral', 'pectorales'] },
+            { id: 'espalda', nombre: 'Espalda', icono: '🏋️', keywords: ['espalda', 'dorsal', 'dorsales', 'lumbar', 'remo'] },
+            { id: 'piernas', nombre: 'Piernas', icono: '🦵', keywords: ['pierna', 'piernas', 'cuadriceps', 'cuadricep', 'femoral', 'isquiotibial', 'sentadilla', 'gemelo', 'gemelos'] },
+            { id: 'hombros', nombre: 'Hombros', icono: '🤸', keywords: ['hombro', 'hombros', 'deltoides', 'deltoide', 'trapecio'] },
+            { id: 'brazos',  nombre: 'Brazos',  icono: '💪', keywords: ['brazo', 'brazos', 'bicep', 'biceps', 'tricep', 'triceps', 'curl'] },
+            { id: 'abdomen', nombre: 'Abdomen', icono: '🔥', keywords: ['abdomen', 'abdominal', 'abdominales', 'core', 'crunch', 'plancha'] },
+            { id: 'gluteos', nombre: 'Glúteos', icono: '⚡', keywords: ['gluteo', 'gluteos', 'pompis', 'hip thrust'] },
+            { id: 'cardio',  nombre: 'Cardio',  icono: '🏃', keywords: ['cardio', 'correr', 'aerobico', 'bicicleta', 'eliptica', 'cinta', 'trote'] }
+        ];
+
+        /* ── Utilities ── */
+        function scroll() { msgs.scrollTop = msgs.scrollHeight; }
+
+        function esc(s) {
+            return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+        }
+
+        function normalize(s) {
+            return s.toLowerCase()
+                .replace(/á/g,'a').replace(/é/g,'e').replace(/í/g,'i')
+                .replace(/ó/g,'o').replace(/ú/g,'u').replace(/ü/g,'u');
+        }
+
+        function clearSuggestions() {
+            ['qr','cat-btns','followup'].forEach(function(id){
+                var el = document.getElementById(id); if (el) el.remove();
+            });
+        }
+
+        /* ── Bot bubble ── */
+        function addBot(html) {
+            var row = document.createElement('div');
+            row.className = 'msg-row bot';
+            row.innerHTML = '<div class="msg-avatar">🤖</div><div class="bubble bot">' + html + '</div>';
+            msgs.appendChild(row); scroll();
+        }
+
+        /* ── User bubble ── */
+        function addUser(text) {
+            var row = document.createElement('div');
+            row.className = 'msg-row user';
+            row.innerHTML = '<div class="bubble user">' + esc(text) + '</div>';
+            msgs.appendChild(row); scroll();
+        }
+
+        /* ── Typing indicator ── */
+        function showTyping() {
+            var row = document.createElement('div');
+            row.className = 'typing-row'; row.id = 'typ';
+            row.innerHTML = '<div class="msg-avatar">🤖</div><div class="typing-bubble">' +
+                '<div class="dot"></div><div class="dot"></div><div class="dot"></div></div>';
+            msgs.appendChild(row); scroll();
+        }
+        function removeTyping() { var t = document.getElementById('typ'); if (t) t.remove(); }
+
+        /* ── Initial quick-reply pills ── */
+        function pillBtn(msg, label) {
+            return '<button class="pill" data-msg="' + msg.replace(/"/g,'&quot;') + '">' + esc(label) + '</button>';
+        }
+
+        function showQuickReplies() {
+            var container = document.createElement('div');
+            container.className = 'pills-row'; container.id = 'qr';
+
+            var catPills = CATEGORIES.map(function(c){
+                return pillBtn('Ejercicios de ' + c.nombre, c.icono + ' ' + c.nombre);
+            }).join('');
+
+            container.innerHTML =
+                '<span class="pills-section-label">Elige un tema o escribe tu pregunta</span>' +
+
+                '<div class="pills-section">' +
+                    '<span class="pills-section-title">🌱 Soy nuevo en el gym</span>' +
+                    '<div class="pills-wrap">' +
+                        pillBtn('¿Por dónde empiezo si nunca he hecho ejercicio?', '¿Por dónde empiezo?') +
+                        pillBtn('¿Qué ejercicios son buenos para principiantes?',  'Para principiantes') +
+                        pillBtn('¿Cuántos días a la semana debería entrenar?',      '¿Cuántos días entreno?') +
+                        pillBtn('¿Qué debo comer antes de entrenar?',               'Nutrición básica') +
+                        pillBtn('¿Cómo me inscribo en el gimnasio?',               '¿Cómo me inscribo?') +
+                    '</div>' +
+                '</div>' +
+
+                '<div class="pills-section">' +
+                    '<span class="pills-section-title">💪 Ya entreno con regularidad</span>' +
+                    '<div class="pills-wrap">' +
+                        pillBtn('¿Cómo puedo aumentar mi masa muscular?',           'Ganar masa muscular') +
+                        pillBtn('¿Qué rutinas avanzadas tienen disponibles?',        'Rutinas avanzadas') +
+                        pillBtn('¿Cómo puedo medir mi progreso?',                   'Medir mi progreso') +
+                        pillBtn('¿Tienen clases grupales o especializadas?',         'Clases grupales') +
+                        pillBtn('¿Cuáles son los horarios del gimnasio?',           'Horarios') +
+                    '</div>' +
+                '</div>' +
+
+                '<div class="pills-section">' +
+                    '<span class="pills-section-title">🏋️ Ver ejercicios por categoría</span>' +
+                    '<div class="pills-wrap">' + catPills + '</div>' +
+                '</div>';
+
+            msgs.appendChild(container); scroll();
+
+            container.querySelectorAll('.pill').forEach(function(btn) {
+                btn.addEventListener('click', function() {
+                    var msg = btn.getAttribute('data-msg');
+                    clearSuggestions();
+                    addUser(msg);
+                    fetchResp(msg);
+                });
+            });
+        }
+
+        /* ── Category balloon buttons ── */
+        function showCategoryBalloons(matched) {
+            var container = document.createElement('div');
+            container.className = 'cat-group'; container.id = 'cat-btns';
+
+            var balloons = matched.map(function(c) {
+                return '<a class="cat-balloon" href="/categoria/' + c.id + '">' +
+                    '<span class="cat-icon">' + c.icono + '</span>' +
+                    '<span>' + esc(c.nombre) + '</span>' +
+                    '<span class="cat-arr">→</span>' +
+                    '</a>';
+            }).join('');
+
+            container.innerHTML =
+                '<span class="cat-group-label">Ir directamente a</span>' +
+                '<div class="cat-balloons">' + balloons + '</div>';
+
+            msgs.appendChild(container); scroll();
+        }
+
+        /* ── Follow-up pills ── */
+        function showFollowUp() {
+            var container = document.createElement('div');
+            container.className = 'followup-row'; container.id = 'followup';
+
+            var recs = [
+                { text: 'Ver horarios',    msg: '¿Cuáles son los horarios del gimnasio?' },
+                { text: 'Precios y planes', msg: '¿Cuáles son los precios?' },
+                { text: 'Inscribirme',     msg: '¿Cómo me inscribo en el gimnasio?' },
+                { text: 'Ver rutinas',     msg: '¿Qué rutinas tienen disponibles?' },
+                { text: 'Nutrición',       msg: '¿Qué debo comer antes de entrenar?' }
+            ];
+
+            var pills = recs.map(function(r) {
+                return '<button class="followup-pill" data-msg="' + r.msg.replace(/"/g,'&quot;') + '">' + esc(r.text) + '</button>';
+            }).join('');
+
+            container.innerHTML =
+                '<span class="followup-label">¿En qué más te puedo ayudar?</span>' +
+                '<div class="followup-pills">' + pills + '</div>';
+
+            msgs.appendChild(container); scroll();
+
+            container.querySelectorAll('.followup-pill').forEach(function(btn) {
+                btn.addEventListener('click', function() {
+                    var msg = btn.getAttribute('data-msg');
+                    clearSuggestions();
+                    addUser(msg);
+                    fetchResp(msg);
+                });
+            });
+        }
+
+        /* ── Detect single category by expanded keyword list ── */
+        function detectCategoryByKeywords(text) {
+            var norm = normalize(text);
+            for (var i = 0; i < CATEGORIES.length; i++) {
+                var cat = CATEGORIES[i];
+                for (var j = 0; j < cat.keywords.length; j++) {
+                    if (norm.includes(normalize(cat.keywords[j]))) return cat;
+                }
+            }
+            return null;
+        }
+
+        /* ── Fetch bot response ── */
+        function fetchResp(text) {
+            clearSuggestions();
+
+            // 1. Check for category keyword match client-side first
+            var catMatch = detectCategoryByKeywords(text);
+            if (catMatch) {
+                showTyping();
+                setTimeout(function() {
+                    removeTyping();
+                    addBot('¡Claro! Aquí tienes la sección para entrenar <strong>' + esc(catMatch.nombre) + '</strong>.');
+                    setTimeout(function() {
+                        showCategoryBalloons([catMatch]);
+                        setTimeout(function() { showFollowUp(); }, 400);
+                    }, 300);
+                }, 900);
+                return;
+            }
+
+            // 2. No category keyword — call the API
+            showTyping();
+            fetch('/api/chat', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ mensaje: text })
+            })
+            .then(function(r) { return r.json(); })
+            .then(function(d) {
+                removeTyping();
+                var resp = (d.respuesta || 'No entendí eso. ¿Puedes reformularlo?');
+                addBot(resp.replace(/\n/g, '<br>'));
+                setTimeout(function() { showFollowUp(); }, 400);
+            })
+            .catch(function() {
+                removeTyping();
+                addBot('Hubo un error de conexión. Intenta de nuevo.');
+                setTimeout(function() { showFollowUp(); }, 400);
+            });
+        }
+
+        /* ── Send ── */
+        function send() {
+            var text = input.value.trim(); if (!text) return;
+            clearSuggestions();
+            addUser(text);
+            input.value = '';
+            fetchResp(text);
+        }
+
+        sendBtn.addEventListener('click', send);
+        input.addEventListener('keypress', function(e) { if (e.key === 'Enter') send(); });
+
+        /* ── Boot: 5-second welcome ── */
+        showTyping();
+        setTimeout(function() {
+            removeTyping();
+            addBot(
+                '¡Hola! 👋 Soy <strong>Mirha</strong>, la asistente de <strong>' + esc(gymName) + '</strong>. ' +
+                'Estoy aquí para ayudarte con horarios, precios, rutinas, ejercicios e inscripción.' +
+                '<br><br>¿En qué puedo ayudarte hoy?'
+            );
+            showQuickReplies();
+            input.disabled = false;
+            sendBtn.disabled = false;
+            input.placeholder = 'Escribe tu mensaje...';
+            input.focus();
+        }, 5000);
+    });
+    </script>
+</body>
+</html>
+

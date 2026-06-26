@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <%- include('../partials/head', { titulo: categoria.nombre }) %>
+</head>
+<body class="admin-page">
+  <%- include('../partials/admin-nav') %>
+
+  <main class="admin-main">
+    <a href="/admin" class="back-link">← Volver al panel</a>
+
+    <div class="cat-detail-header">
+      <span class="cat-detail-header__icon"><%= categoria.icono %></span>
+      <div>
+        <h1 class="admin-page-title" style="margin:0"><%= categoria.nombre %></h1>
+        <p class="cat-detail-header__meta"><%= exercises.length %> ejercicio<%= exercises.length !== 1 ? 's' : '' %></p>
+      </div>
+      <a href="/admin/ejercicios/nuevo?categoryId=<%= categoria.id %>" class="btn btn--accent btn--sm cat-detail-header__add">+ Agregar ejercicio</a>
+    </div>
+
+    <section class="admin-section">
+      <% if (exercises.length === 0) { %>
+        <div class="empty-state empty-state--block">
+          <p>Todavía no hay ejercicios en esta categoría.</p>
+        </div>
+      <% } else { %>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Nombre</th>
+                <th>Archivos</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              <% exercises.forEach(function(ej) { %>
+                <tr>
+                  <td><%= ej.nombre %></td>
+                  <td><%= (ej.archivos || []).length %><%= ej.videoUrl ? ' + link' : '' %></td>
+                  <td class="admin-table__actions">
+                    <a href="/admin/ejercicios/<%= ej.id %>/editar" class="btn btn--ghost btn--sm">Editar</a>
+                    <form method="POST" action="/admin/ejercicios/<%= ej.id %>/eliminar" style="display:inline">
+                      <button type="submit" class="btn btn--danger btn--sm" onclick="return confirm('¿Eliminar <%= ej.nombre %>?')">Eliminar</button>
+                    </form>
+                  </td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+      <% } %>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <%- include('../partials/head', { titulo: routine.nombre }) %>
+</head>
+<body class="public-page">
+  <div class="bg-grid"></div>
+
+  <header class="hero hero--compact">
+    <a href="/rutinas" class="back-link">← Volver a rutinas</a>
+    <div class="hero__eyebrow">RUTINA</div>
+    <h1 class="hero__title"><%= routine.nombre %></h1>
+    <div class="routine-meta routine-meta--header">
+      <% if (routine.objetivo) { %><span class="pill">🎯 <%= routine.objetivo %></span><% } %>
+      <% if (routine.nivel) { %><span class="pill">📈 <%= routine.nivel %></span><% } %>
+      <% if (routine.duracion) { %><span class="pill">⏱️ <%= routine.duracion %></span><% } %>
+    </div>
+  </header>
+
+  <main class="exercise-detail">
+    <% if (routine.descripcion) { %>
+      <section class="card">
+        <h2 class="card__title">Cómo usar la rutina</h2>
+        <p class="card__text"><%= routine.descripcion %></p>
+      </section>
+    <% } %>
+
+    <section class="card">
+      <h2 class="card__title">Ejercicios de la rutina</h2>
+      <div class="exercise-list exercise-list--embedded">
+        <% exercises.forEach(function(exercise, index) { %>
+          <a href="/ejercicio/<%= exercise.id %>" class="ex-row">
+            <div>
+              <span class="ex-row__name"><%= index + 1 %>. <%= exercise.nombre %></span>
+              <% if (exercise.categoria) { %>
+                <div class="admin-row__meta"><%= exercise.categoria.icono %> <%= exercise.categoria.nombre %></div>
+              <% } %>
+            </div>
+            <span class="ex-row__arrow">→</span>
+          </a>
+        <% }) %>
+      </div>
+
+      <% if (exercises.length === 0) { %>
+        <p class="empty-state">Esta rutina no tiene ejercicios disponibles en este momento.</p>
+      <% } %>
+    </section>
+  </main>
+  <%- include('../partials/chatbot') %>
+</body>
+</html>

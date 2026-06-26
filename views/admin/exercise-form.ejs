@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <%- include('../partials/head', { titulo: ejercicio ? 'Editar ejercicio' : 'Nuevo ejercicio' }) %>
+</head>
+<body class="admin-page">
+  <%- include('../partials/admin-nav') %>
+
+  <main class="admin-main admin-main--narrow">
+    <a href="<%= (typeof preferredCategory !== 'undefined' && preferredCategory) ? '/admin/categorias/' + preferredCategory.id : '/admin' %>" class="back-link">← Volver<%= (typeof preferredCategory !== 'undefined' && preferredCategory) ? ' a ' + preferredCategory.nombre : ' al panel' %></a>
+    <h1 class="admin-page-title"><%= ejercicio ? 'Editar ejercicio' : 'Nuevo ejercicio' %></h1>
+
+    <% if (error) { %><p class="form-error"><%= error %></p><% } %>
+
+    <form
+      method="POST"
+      action="<%= ejercicio ? '/admin/ejercicios/' + ejercicio.id + '/editar' : '/admin/ejercicios' %>"
+      enctype="multipart/form-data"
+      class="form form--card"
+    >
+      <label class="field">
+        <span>Nombre del ejercicio</span>
+        <input type="text" name="nombre" required value="<%= ejercicio ? ejercicio.nombre : '' %>" placeholder="Ej: Press de banca" />
+      </label>
+
+      <% if (typeof preferredCategory !== 'undefined' && preferredCategory) { %>
+        <div class="field">
+          <span>Categoría (grupo muscular)</span>
+          <div class="category-locked">
+            <span><%= preferredCategory.icono %> <%= preferredCategory.nombre %></span>
+            <span class="category-locked__badge">fijada</span>
+          </div>
+          <input type="hidden" name="categoryId" value="<%= preferredCategory.id %>" />
+        </div>
+      <% } else { %>
+        <label class="field">
+          <span>Categoría (grupo muscular)</span>
+          <select name="categoryId" required>
+            <% categories.forEach(function(cat) { %>
+              <option value="<%= cat.id %>" <%= (ejercicio && ejercicio.categoryId === cat.id) ? 'selected' : '' %>>
+                <%= cat.icono %> <%= cat.nombre %>
+              </option>
+            <% }) %>
+          </select>
+        </label>
+      <% } %>
+
+      <label class="field">
+        <span>Descripción / instrucciones (texto)</span>
+        <textarea name="descripcion" rows="5" placeholder="Explica la técnica, series, repeticiones, etc."><%= ejercicio ? ejercicio.descripcion : '' %></textarea>
+      </label>
+
+      <label class="field">
+        <span>Link de video (YouTube, opcional)</span>
+        <input type="url" name="videoUrl" placeholder="https://www.youtube.com/watch?v=..." value="<%= ejercicio ? ejercicio.videoUrl : '' %>" />
+      </label>
+
+      <label class="field">
+        <span>Subir archivos (imágenes, PDF o video) — puedes elegir varios</span>
+        <input type="file" name="archivos" multiple accept="image/*,application/pdf,video/*" />
+      </label>
+
+      <% if (ejercicio && ejercicio.archivos && ejercicio.archivos.length > 0) { %>
+        <div class="field">
+          <span>Archivos ya cargados</span>
+          <div class="existing-files">
+            <% ejercicio.archivos.forEach(function(a) { %>
+              <div class="existing-file">
+                <span><%= a.tipo === 'imagen' ? '📷' : a.tipo === 'pdf' ? '📄' : '🎬' %> <%= a.originalName %></span>
+                <form method="POST" action="/admin/ejercicios/<%= ejercicio.id %>/archivos/<%= a.filename %>/eliminar">
+                  <button type="submit" class="btn btn--danger btn--sm">Quitar</button>
+                </form>
+              </div>
+            <% }) %>
+          </div>
+        </div>
+      <% } %>
+
+      <button type="submit" class="btn btn--accent btn--full"><%= ejercicio ? 'Guardar cambios' : 'Crear ejercicio' %></button>
+    </form>
+  </main>
+</body>
+</html>

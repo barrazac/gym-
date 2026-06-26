@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <%- include('../partials/head', { titulo: 'Código QR' }) %>
+</head>
+<body class="admin-page">
+  <%- include('../partials/admin-nav') %>
+
+  <main class="admin-main admin-main--narrow">
+    <h1 class="admin-page-title">Código QR para el gimnasio</h1>
+    <p class="hero__subtitle hero__subtitle--left">
+      Imprime este código y pégalo en el gimnasio. Cualquier cliente que lo escanee
+      llega directo a la vista pública (solo lectura), sin acceso al panel de administración.
+    </p>
+
+    <div class="qr-card">
+      <img src="<%= qrDataUrl %>" alt="Código QR" class="qr-card__img" />
+      <p class="qr-card__url"><%= baseUrl %></p>
+      <a href="<%= qrDataUrl %>" download="qr-gimnasio.png" class="btn btn--accent">Descargar QR</a>
+    </div>
+
+    <% if (baseUrl.includes('localhost')) { %>
+      <p class="form-error">
+        ⚠️ Esta URL todavía apunta a "localhost", solo funciona en este computador.
+        Cuando subas la web a internet, define la variable de entorno BASE_URL con tu dominio real
+        y este QR se generará automáticamente con la URL correcta.
+      </p>
+    <% } %>
+  </main>
+</body>
+</html>

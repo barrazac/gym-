@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <%- include('../partials/head', { titulo: 'Iniciar sesión' }) %>
+</head>
+<body class="public-page">
+  <div class="bg-grid"></div>
+  <main class="login-screen">
+    <div class="login-card">
+      <div class="hero__eyebrow">PANEL ADMINISTRADOR</div>
+      <h1 class="login-card__title"><%= gymName %></h1>
+      <% if (error) { %>
+        <p class="form-error"><%= error %></p>
+      <% } %>
+      <form method="POST" action="/admin/login" class="form">
+        <label class="field">
+          <span>Usuario</span>
+          <input type="text" name="username" required autofocus />
+        </label>
+        <label class="field">
+          <span>Contraseña</span>
+          <input type="password" name="password" required />
+        </label>
+        <button type="submit" class="btn btn--accent btn--full">Entrar</button>
+      </form>
+      <a href="/" class="back-link back-link--center">← Ver sitio público</a>
+    </div>
+  </main>
+</body>
+</html>

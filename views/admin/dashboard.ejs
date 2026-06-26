@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <%- include('../partials/head', { titulo: 'Panel' }) %>
+</head>
+<body class="admin-page">
+  <%- include('../partials/admin-nav') %>
+
+  <main class="admin-main">
+    <% if (typeof error !== 'undefined' && error === 'categoria-con-ejercicios') { %>
+      <p class="form-error">No puedes eliminar una categoría que todavía tiene ejercicios asociados.</p>
+    <% } %>
+
+    <section class="admin-section">
+      <div class="admin-section__header">
+        <h2>Categorías</h2>
+      </div>
+
+      <form method="POST" action="/admin/categorias" class="inline-form">
+        <input type="text" name="icono" placeholder="🏋️" maxlength="4" class="input--icon" />
+        <input type="text" name="nombre" placeholder="Nombre de la nueva categoría (ej: Pantorrillas)" required />
+        <button type="submit" class="btn btn--accent btn--sm">+ Agregar categoría</button>
+      </form>
+
+      <div class="admin-cat-grid">
+        <% categories.forEach(function(cat) { %>
+          <a href="/admin/categorias/<%= cat.id %>" class="admin-cat-card">
+            <span class="admin-cat-card__icon"><%= cat.icono %></span>
+            <span class="admin-cat-card__name"><%= cat.nombre %></span>
+            <span class="admin-cat-card__count"><%= exerciseCountByCategory[cat.id] || 0 %> ejercicios</span>
+            <form method="POST" action="/admin/categorias/<%= cat.id %>/eliminar" onclick="event.stopPropagation()">
+              <button type="submit" class="btn btn--danger btn--sm" onclick="return confirm('¿Eliminar categoría <%= cat.nombre %>?')">Eliminar</button>
+            </form>
+          </a>
+        <% }) %>
+      </div>
+    </section>
+
+    <section class="admin-section">
+      <div class="admin-section__header">
+        <h2>Ejercicios (<%= exercises.length %>)</h2>
+      </div>
+
+      <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr><th>Nombre</th><th>Categoría</th><th>Archivos</th><th></th></tr>
+        </thead>
+        <tbody>
+          <% exercises.forEach(function(ej) { %>
+            <% const cat = categories.find(c => c.id === ej.categoryId); %>
+            <tr>
+              <td><%= ej.nombre %></td>
+              <td><%= cat ? cat.icono + ' ' + cat.nombre : '—' %></td>
+              <td><%= (ej.archivos || []).length %><%= ej.videoUrl ? ' + link' : '' %></td>
+              <td class="admin-table__actions">
+                <a href="/admin/ejercicios/<%= ej.id %>/editar" class="btn btn--ghost btn--sm">Editar</a>
+                <form method="POST" action="/admin/ejercicios/<%= ej.id %>/eliminar" style="display:inline">
+                  <button type="submit" class="btn btn--danger btn--sm" onclick="return confirm('¿Eliminar <%= ej.nombre %>?')">Eliminar</button>
+                </form>
+              </td>
+            </tr>
+          <% }) %>
+          <% if (exercises.length === 0) { %>
+            <tr><td colspan="4" class="empty-state">Todavía no hay ejercicios. Crea el primero arriba.</td></tr>
+          <% } %>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="admin-section">
+      <div class="admin-section__header">
+        <h2>Rutinas (<%= routines.length %>)</h2>
+        <a href="/admin/rutinas/nueva" class="btn btn--accent btn--sm">+ Nueva rutina</a>
+      </div>
+
+      <div class="admin-list">
+        <% routines.forEach(function(routine) { %>
+          <div class="admin-list__row">
+            <div>
+              <strong><%= routine.nombre %></strong>
+              <div class="admin-row__meta"><%= (routine.exerciseIds || []).length %> ejercicios<%= routine.objetivo ? ' · ' + routine.objetivo : '' %></div>
+            </div>
+            <div class="admin-table__actions">
+              <a href="/admin/rutinas/<%= routine.id %>/editar" class="btn btn--ghost btn--sm">Editar</a>
+              <form method="POST" action="/admin/rutinas/<%= routine.id %>/eliminar">
+                <button type="submit" class="btn btn--danger btn--sm" onclick="return confirm('¿Eliminar la rutina <%= routine.nombre %>?')">Eliminar</button>
+              </form>
+            </div>
+          </div>
+        <% }) %>
+        <% if (routines.length === 0) { %>
+          <p class="empty-state">Todavía no hay rutinas creadas.</p>
+        <% } %>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
